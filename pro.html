@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulaire Stage Professionnel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    background: #f9f9f9;
+}
+/* HERO BAR */
+.hero-bar {
+    position: relative;
+    padding: 2rem 2.5rem;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    overflow: hidden;
+    height: 220px;
+}
+.hero-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("https://images.unsplash.com/photo-1554224155-6726b3ff858f") center/cover no-repeat;
+    z-index: 0;
+}
+.hero-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+.hero-bar > * {
+    position: relative;
+    z-index: 2;
+}
+.hero-bar h2 {
+    font-size: 2rem;
+    margin-bottom: 0.3rem;
+}
+.hero-bar p {
+    font-size: 1rem;
+    opacity: 0.85;
+}
+.badge-legal {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(4px);
+    padding: 0.5rem 1rem;
+    border-radius: 40px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.2);
+    margin-top: 0.8rem;
+}
+.badge-legal i {
+    margin-right: 6px;
+    font-size: 0.9rem;
+}
+/* CONTAINER FORMULAIRE */
+.container {
+    max-width: 600px;
+    margin: 2rem auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+h1, h2 {
+    text-align: center;
+    color: #333;
+}
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+input[type="text"], input[type="email"], input[type="file"], textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+button {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #007BFF;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #0056b3;
+}
+.info {
+    background-color: #e7f3ff;
+    border-left: 4px solid #2196F3;
+    padding: 15px;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+.success-message {
+    color: green;
+    margin-top: 20px;
+    font-weight: bold;
+    text-align: center;
+    font-size: 1rem;
+}
+/* FOOTER */
+footer {
+    background: #000000;
+    text-align: center;
+    padding: 1.2rem;
+    font-size: 0.75rem;
+    color: #fdfeff;
+    margin-top: 2rem;
+}
+</style>
+</head>
+<body>
+
+<!-- HERO BAR -->
+<div class="hero-bar">
+    <div>
+        <h3>EASY CONSULTING</h3>
+        <p>La qualité du conseil qui fait la différence</p>
+        <div class="badge-legal">
+            <i class="fas fa-shield-alt"></i> Protection des données & conformité fiscale
+        </div>
+    </div>
+    <a href="home.html" style="color:#a7d4e1; align-self:flex-end;">Accueil &gt; Stage</a>
+</div>
+
+<!-- FORMULAIRE STAGE -->
+<div class="container">
+    <h1>Stage Professionnel</h1>
+
+    <div class="info">
+        <p><strong>Durée :</strong> 3 à 6 mois</p>
+        <p><strong>Rémunération :</strong> Stage payé</p>
+        <p><strong>Note :</strong> Cette offre est valide uniquement pour une période limitée. Nous encourageons les candidats intéressés à postuler rapidement pour garantir leur participation.</p>
+        <p>Veuillez remplir le formulaire ci-dessous et télécharger votre CV ainsi que votre lettre de motivation.</p>
+    </div>
+
+    <form id="stageForm">
+        <label for="nom">Nom :</label>
+        <input type="text" id="nom" name="nom" required>
+
+        <label for="prenom">Prénom :</label>
+        <input type="text" id="prenom" name="prenom" required>
+
+        <label for="email">Email :</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="telephone">Téléphone :</label>
+        <input type="text" id="telephone" name="telephone" required>
+
+        <label for="cv">Télécharger CV :</label>
+        <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx" required>
+
+        <label for="lettre">Télécharger Lettre de Motivation :</label>
+        <input type="file" id="lettre" name="lettre" accept=".pdf,.doc,.docx" required>
+
+        <button type="button" onclick="submitForm()">Envoyer</button>
+    </form>
+
+    <div id="successMessage" class="success-message"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <i class="far fa-copyright"></i> 2026 EASY CONSULTING – Cabinet d'expertise comptable et fiscale – Conformité article L104 CGI | La qualité du service qui fait la différence
+</footer>
+
+<script>
+function submitForm() {
+    const form = document.getElementById('stageForm');
+    const nom = document.getElementById('nom').value.trim();
+    const prenom = document.getElementById('prenom').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const telephone = document.getElementById('telephone').value.trim();
+    const cv = document.getElementById('cv').files.length;
+    const lettre = document.getElementById('lettre').files.length;
+
+    if(nom && prenom && email && telephone && cv && lettre) {
+        const successDiv = document.getElementById('successMessage');
+        successDiv.innerText = "Envoyé avec succès !";
+        form.reset();
+        // Après 2 secondes
+        setTimeout(() => {
+            successDiv.innerText = "Nous allons examiner votre candidature et vous contacter par email ou téléphone...";
+            // Après 1 seconde
+            setTimeout(() => {
+                successDiv.innerText = "Merci !";
+            }, 4000);
+        }, 4000);
+    } else {
+        alert("Veuillez remplir tous les champs et télécharger vos fichiers.");
+    }
+}
+</script>
+
+</body>
+</html>

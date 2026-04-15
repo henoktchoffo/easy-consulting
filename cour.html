@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours BTS & CGE - Easy Consulting</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial, sans-serif;
+}
+
+/* HEADER (IDENTIQUE) */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 25px;
+  z-index:1000;
+}
+
+.logo img{
+  width:40px;
+  height:40px;
+  border-radius:5px;
+}
+
+nav{
+  display:flex;
+  align-items:left;
+}
+
+nav a{
+  color:white;
+  margin:0 12px;
+  text-decoration:none;
+  font-size:14px;
+}
+
+nav a:hover{
+  color:#00c3ff;
+}
+
+.dropdown{
+  position:relative;
+}
+
+.dropdown > a{
+  display:flex;
+  justify-content:space-between;
+}
+
+.icon{
+  margin-left:5px;
+}
+
+.submenu{
+  display:none;
+  flex-direction:column;
+  padding-left:20px;
+}
+
+.dropdown.active .submenu{
+  display:flex;
+}
+
+.lang{
+  margin-left:12px;
+  padding:4px 10px;
+  font-size:12px;
+  color:white;
+  border:1px solid rgba(255,255,255,0.5);
+  border-radius:4px;
+  cursor:pointer;
+  background:transparent;
+}
+
+.menu-toggle{
+  display:none;
+  font-size:22px;
+  color:white;
+  cursor:pointer;
+}
+
+/* HERO */
+.hero{
+  height:70vh;
+  background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+  url('https://picsum.photos/id/1005/1600/900');
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+}
+
+.hero h1{
+  font-size:36px;
+  margin-bottom:15px;
+}
+
+.hero p{
+  font-size:18px;
+  max-width:600px;
+}
+
+/* SECTION */
+.section{
+  padding:70px 20px;
+  text-align:center;
+}
+
+.section h2{
+  margin-bottom:20px;
+  font-size:28px;
+}
+
+.section p{
+  max-width:800px;
+  margin:auto;
+  color:#555;
+}
+
+/* CARDS */
+.cards{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:25px;
+  margin-top:40px;
+}
+
+.card{
+  background:white;
+  padding:25px;
+  border-radius:10px;
+  width:280px;
+  box-shadow:0 3px 10px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.card i{
+  font-size:35px;
+  color:#00c3ff;
+  margin-bottom:10px;
+}
+
+/* BUTTON INSCRIPTION */
+.btn{
+  display:inline-block;
+  margin-top:40px;
+  padding:14px 30px;
+  background:#00c3ff;
+  color:white;
+  text-decoration:none;
+  border-radius:30px;
+  font-size:16px;
+  transition:0.3s;
+  position:relative;
+  overflow:hidden;
+}
+
+.btn::before{
+  content:"";
+  position:absolute;
+  width:0;
+  height:100%;
+  background:white;
+  top:0;
+  left:0;
+  transition:0.4s;
+  z-index:0;
+}
+
+.btn:hover::before{
+  width:100%;
+}
+
+.btn span{
+  position:relative;
+  z-index:1;
+}
+
+.btn:hover{
+  color:#00c3ff;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+  .menu-toggle{
+    display:block;
+  }
+
+  nav{
+    position:absolute;
+    top:70px;
+    right:2px;
+    background:rgba(0,0,0,0.9);
+    flex-direction:column;
+    width:95%;
+    display:none;
+    padding:20px;
+  }
+
+  nav.active{
+    display:flex;
+  }
+
+  .hero h1{
+    font-size:26px;
+  }
+
+  .hero p{
+    font-size:14px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+  <img src="image/1.jpeg">
+</div>
+
+<div class="menu-toggle" onclick="toggleMenu()">
+  <i class="fa fa-bars"></i>
+</div>
+
+<nav id="nav">
+
+<a href="home.html">Accueil</a>
+<a href="#">Partenariat</a>
+
+<div class="dropdown">
+  <a href="#" onclick="toggleDropdown(this)">
+    Formation <span class="icon">+</span>
+  </a>
+  <div class="submenu">
+    <a href="#">Cours BTS - CGE</a>
+  </div>
+</div>
+
+<a href="#">Contact</a>
+
+<div class="lang">EN</div>
+
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h1>Réussissez votre BTS & CGE</h1>
+    <p>Des cours de répétition intensifs, pratiques et orientés résultats pour garantir votre succès académique et professionnel.</p>
+  </div>
+</section>
+
+<!-- DESCRIPTION -->
+<section class="section">
+  <h2>Pourquoi choisir nos cours ?</h2>
+  <p>
+    Chez Easy Consulting, nous offrons un encadrement académique rigoureux adapté aux étudiants en BTS et CGE. 
+    Nos formations sont conçues pour renforcer vos compétences, améliorer vos performances et vous préparer efficacement aux examens.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <i class="fa fa-book"></i>
+      <h3>Programme complet</h3>
+      <p>Révision complète des matières clés avec méthodologie adaptée.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa fa-user-graduate"></i>
+      <h3>Encadrement expert</h3>
+      <p>Formateurs qualifiés et expérimentés dans l’enseignement supérieur.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa fa-chart-line"></i>
+      <h3>Résultats garantis</h3>
+      <p>Suivi personnalisé pour améliorer vos performances rapidement.</p>
+    </div>
+
+  </div>
+
+  <!-- BOUTON -->
+  <a href="#" class="btn"><span>S'inscrire maintenant</span></a>
+
+</section>
+
+<script>
+
+function toggleMenu(){
+  document.getElementById("nav").classList.toggle("active");
+}
+
+function toggleDropdown(el){
+  const parent = el.parentElement;
+  const icon = el.querySelector(".icon");
+
+  parent.classList.toggle("active");
+  icon.textContent = parent.classList.contains("active") ? "-" : "+";
+}
+
+</script>
+
+</body>
+</html>

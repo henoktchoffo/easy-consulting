@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Easy Consulting - BTS CGE</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+    --primary:#1e2533;
+    --dark:#1a1a2e;
+    --light:#f5f6fa;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:var(--light);
+}
+
+/* HERO */
+.hero{
+    height:35vh;
+    position:relative;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:url("https://images.unsplash.com/photo-1523240795612-9a054b0db644") center/cover no-repeat;
+    animation:slider 15s infinite;
+}
+@keyframes slider{
+    0%{background-image:url("https://images.unsplash.com/photo-1523240795612-9a054b0db644");}
+    50%{background-image:url("https://images.unsplash.com/photo-1509062522246-3755977927d7");}
+    100%{background-image:url("https://images.unsplash.com/photo-1513258496099-48168024aec0");}
+}
+.hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.7);
+}
+.hero-content{position:relative;z-index:2;}
+.hero h1{font-size:2.5rem;}
+.hero p{margin-top:10px;}
+
+/* SECTION */
+.section{
+    padding:40px 20px;
+    max-width:1100px;
+    margin:auto;
+}
+.title{
+    text-align:center;
+    margin-bottom:20px;
+    color:var(--primary);
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+.card h3{
+    color:var(--primary);
+    margin-bottom:10px;
+}
+ul{list-style:none;}
+ul li{margin:8px 0;}
+
+/* ACCORDION */
+.accordion {
+    cursor: pointer;
+    padding: 15px;
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    transition: 0.3s;
+    text-align:center;
+}
+.accordion:hover {
+    background: #3d1f70;
+}
+
+.panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    background: white;
+    border-radius: 8px;
+    padding: 0 15px;
+}
+
+/* FORM */
+.form{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+input,select{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+button{
+    width:100%;
+    padding:12px;
+    background:var(--primary);
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+button:hover{
+    background:#3d1f70;
+}
+
+/* FEES BOX */
+.fees-box {
+    background: #fff3cd;
+    border-left: 5px solid #ffc107;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+.fees-box p {
+    margin: 5px 0;
+}
+
+/* MESSAGE */
+#message{
+    margin-top:10px;
+    font-size:0.9rem;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    background:var(--dark);
+    color:white;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+    .hero h1{font-size:1.8rem;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>EASY CONSULTING</h1>
+        <p>Sécurisez votre BTS-CGE</p>
+        <p>Révisez intelligemment, réussissez sûrement</p>
+       <a href="home.html" style="color: #a0addf;padding: 10px;">Accueil > formation</a>
+    </div>
+    </div><br>
+    
+</section>
+
+<!-- COURSES -->
+<section class="section">
+    <h2 class="title">Cours de Répétition BTS-CGE</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>EPS</h3>
+            <ul>
+                <li>✔ Comptabilité générale</li>
+                <li>✔ Comptabilité des sociétés</li>
+                <li>✔ Analyse financière</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>TQG</h3>
+            <ul>
+                <li>✔ Mathématiques appliquées</li>
+                <li>✔ Probabilités</li>
+                <li>✔ Statistiques</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>Économie & Droit</h3>
+            <ul>
+                <li>✔ Droit civil</li>
+                <li>✔ Droit commercial</li>
+                <li>✔ Droit du travail</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- NOS ATOUTS -->
+<section class="section">
+    <h2 class="title">Nos Atouts</h2>
+
+    <div class="accordion">Cliquez pour voir les avantages ▼</div>
+
+    <div class="panel">
+        <div class="grid" style="margin-top:15px;">
+            <div class="card">✔ Répétiteurs professionnels</div>
+            <div class="card">✔ Groupes limités</div>
+            <div class="card">✔ Salle ventilée</div>
+            <div class="card">✔ 2 séances par semaine</div>
+        </div>
+    </div>
+</section>
+
+<!-- POURQUOI BTS -->
+<section class="section">
+    <h2 class="title">Pourquoi BTS-CGE ?</h2>
+
+    <div class="accordion">Cliquez pour découvrir ▼</div>
+
+    <div class="panel">
+        <div class="card" style="margin-top:15px;">
+            <p>
+                Le BTS CGE vous forme en comptabilité, fiscalité et gestion d’entreprise.
+                Il vous permet de devenir rapidement opérationnel dans le monde professionnel.
+            </p>
+            <ul>
+                <li>✔ Comptable</li>
+                <li>✔ Gestionnaire</li>
+                <li>✔ Auditeur</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- FORM -->
+<section class="section">
+    <h2 class="title">Inscription</h2>
+
+    <div class="form">
+        <input type="text" id="name" placeholder="Nom complet" required>
+        <input type="tel" id="phone" placeholder="Téléphone (9 chiffres)" required>
+        <input type="email" id="email" placeholder="Email" required>
+
+        <select id="formation">
+            <option value="">Choisir formation</option>
+            <option>BTS</option>
+            <option>CGE</option>
+            <option>Économie & Droit</option>
+        </select>
+
+        <select id="worker">
+            <option value="">Êtes-vous travailleur ?</option>
+            <option>Oui</option>
+            <option>Non</option>
+        </select>
+
+        <div class="fees-box">
+            <p><strong>💰 Frais d'inscription :</strong> 3 000 FCFA</p>
+            <p><strong>📌 Frais de répétition :</strong> à discuter au bureau Easy Consulting</p>
+        </div>
+
+        <button onclick="submitForm()">Envoyer</button>
+
+        <div id="message"></div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section">
+    <div class="card">
+        <p><i class="fas fa-map-marker-alt"></i> Douala - Cité SIC</p>
+        <p><i class="fas fa-phone"></i> 683 35 44 95 / 655 00 83 56</p>
+        <p><i class="fas fa-envelope"></i> easyconsultings78@gmail.com</p>
+    </div>
+</section>
+
+<footer>
+    Easy Consulting - La qualité du conseil qui fait la différence
+</footer>
+
+<script>
+function submitForm(){
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const email = document.getElementById("email").value;
+    const formation = document.getElementById("formation").value;
+    const worker = document.getElementById("worker").value;
+    const msg = document.getElementById("message");
+
+    if(!name || !phone || !email || !formation || !worker){
+        msg.innerHTML = "<span style='color:red'>Veuillez remplir tous les champs</span>";
+        return;
+    }
+
+    msg.innerHTML = "<span style='color:green'>✅ Inscription envoyée avec succès</span>";
+
+    setTimeout(()=>{
+        msg.innerHTML = "Votre demande a été reçue avec succès. Un conseiller Easy Consulting vous contactera dans les plus brefs délais pour la suite du processus.";
+    },2000);
+
+    setTimeout(()=>{
+        msg.innerHTML = "<span style='color:green'>🙏 Merci pour votre confiance.</span>";
+    },7000);
+
+    setTimeout(()=>{
+        msg.innerHTML = "";
+    },9000);
+}
+
+// ACCORDION
+const accordions = document.querySelectorAll(".accordion");
+
+accordions.forEach(acc => {
+    acc.addEventListener("click", function() {
+        const panel = this.nextElementSibling;
+        panel.style.maxHeight = panel.style.maxHeight ? null : panel.scrollHeight + "px";
+    });
+});
+</script>
+
+</body>
+</html>

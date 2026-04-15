@@ -1,0 +1,578 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Easy Consulting | Formations Comptabilité & Fiscalité</title>
+    <!-- Font Awesome 6 (gratuit) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+:root {
+    --primary: #1e6f5c;
+    --secondary: #0b3b5f;
+    --light: #f7f9fc;
+    --border: #e3e8ee;
+    --text: #1a2c3e;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: var(--light);
+    color: var(--text);
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 1.5rem;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--secondary);
+}
+
+.hero p {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.badge {
+    margin-top: 8px;
+    display: inline-block;
+    padding: 4px 10px;
+    background: #2b29247d;
+    border-radius: 20px;
+    font-size: 0.75rem;
+}
+
+/* CARDS */
+.offers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.card {
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 1rem;
+    text-align: center;
+}
+
+.card-header i {
+    font-size: 1.8rem;
+    color: var(--primary);
+}
+
+.card-header h3 {
+    font-size: 1.1rem;
+    margin-top: 5px;
+}
+
+.price {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.duration {
+    font-size: 0.8rem;
+    color: #777;
+    margin: 5px 0;
+}
+
+.feature-list {
+    list-style: none;
+    text-align: left;
+    font-size: 0.8rem;
+    margin-top: 8px;
+}
+
+.feature-list li {
+    margin-bottom: 4px;
+}
+
+/* CERTIFICATE */
+.certificate-section {
+    background: #fff;
+    border-radius: 10px;
+    border-left: 4px solid #ffb347;
+    padding: 1rem;
+    margin-top: 1.5rem;
+}
+
+.certificate-card {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.certificate-icon {
+    text-align: center;
+    font-size: 2rem;
+}
+
+/* FORM */
+.form-wrapper {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.form-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.input-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.input-group label {
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 0.7rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+
+/* PREVIEW */
+.price-duration-preview {
+    display: flex;
+    justify-content: space-between;
+    background: #f0f5f3;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+/* BUTTON */
+button[type="submit"] {
+    margin-top: 1rem;
+    width: 100%;
+    padding: 0.8rem;
+    border: none;
+    background: var(--primary);
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #155c4c;
+}
+
+/* SUCCESS */
+.success-message {
+    background: #e6f4ea;
+    padding: 10px;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: #fcfeff;
+    background-color: #081e054a;
+    
+}
+
+.contact-info {
+    display: flex;
+    flex-wrap: wrap;
+    /* justify-content: center; */
+    gap: 10px;
+    margin-bottom: 10px;
+    margin-left: 10px;
+    margin-top: 10px;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 1.4rem;
+    }
+
+    .price-duration-preview {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+.hero-bar {
+    position: relative;
+    padding: 2rem 2.5rem;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    overflow: hidden;
+    height: 220px;
+}
+.hero-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("https://images.unsplash.com/photo-1554224155-6726b3ff858f") center/cover no-repeat;
+    z-index: 0;
+}
+.hero-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+.hero-bar > * {
+    position: relative;
+    z-index: 2;
+}
+.hero-bar h2 {
+    font-size: 2rem;
+    margin-bottom: 0.3rem;
+}
+.hero-bar p {
+    font-size: 1rem;
+    opacity: 0.85;
+}
+.badge1{
+    color: #e3e8ee;
+}
+</style>
+</head>
+<body>
+    
+<div class="container1">
+    <!-- En-tête / Hero -->
+     <div class="hero-bar">
+    <div class="hero">
+        <h3 style="color: #e3e8ee;"><i class="fas fa-chalkboard-user"></i> EASY CONSULTING</h3>
+        <p style="color: #e3e8ee;">Devenez expert en comptabilité et fiscalité au Cameroun</p>
+       
+    </div><a href="home.html" class="badge1">Accueil > formation</a>
+      <div class="badge"><i class="fas fa-certificate"></i> Attestation officielle de fin de formation</div>
+</div>
+    <!-- Cartes des formations (présentation) -->
+    <div class="offers-grid">
+        <div class="card">
+            <div class="card-header compta">
+                <i class="fas fa-book"></i>
+                <h3>Comptabilité</h3>
+            </div>
+            <div class="card-body">
+                <div class="price">40 000 F <span>/ mois</span></div>
+                <div class="duration"><i class="far fa-clock"></i> 2 mois</div>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Principes fondamentaux</li>
+                    <li><i class="fas fa-check-circle"></i> Écritures comptables</li>
+                    <li><i class="fas fa-check-circle"></i> États financiers</li>
+                </ul>
+                <div class="btn-outline">100% pratique</div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header fisc">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <h3>Fiscalité</h3>
+            </div>
+            <div class="card-body">
+                <div class="price">40 000 F <span>/ mois</span></div>
+                <div class="duration"><i class="far fa-clock"></i> 2 mois</div>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Fiscalité camerounaise</li>
+                    <li><i class="fas fa-check-circle"></i> Déclarations CNPS</li>
+                    <li><i class="fas fa-check-circle"></i> DSF & télévirement</li>
+                </ul>
+                <div class="btn-outline">100% pratique</div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header both">
+                <i class="fas fa-layer-group"></i>
+                <h3>Comptabilité & Fiscalité</h3>
+            </div>
+            <div class="card-body">
+                <div class="price">40 000 F <span>/ mois</span></div>
+                <div class="duration"><i class="far fa-clock"></i> 3 mois</div>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Programme complet</li>
+                    <li><i class="fas fa-check-circle"></i> Double compétence</li>
+                    <li><i class="fas fa-check-circle"></i> Maîtrise globale</li>
+                </ul>
+                <div class="btn-outline">Certificat inclus</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section Certificat de fin de formation -->
+    <div class="certificate-section">
+        <div class="certificate-card">
+            <div class="certificate-text">
+                <h2><i class="fas fa-award" style="color:#f5a623;"></i> Attestation de fin de formation</h2>
+                <p>À l'issue de votre parcours, Easy Consulting vous délivre une <strong>attestation officielle</strong> 
+                certifiant vos compétences en comptabilité et fiscalité. Reconnue localement, cette certification valorise 
+                votre expertise auprès des employeurs et clients.</p>
+                <p><i class="fas fa-check-circle" style="color:#1e6f5c;"></i> Remise en main propre ou par email · Numéro d'enregistrement RCCM valide</p>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- FORMULAIRE D'INSCRIPTION -->
+    <div class="form-wrapper">
+        <div class="form-title"><i class="fas fa-pen-alt"></i> Inscription à la formation</div>
+        <form id="registrationForm">
+            <div class="form-row">
+                <div class="input-group">
+                    <label class="required">Nom complet</label>
+                    <input type="text" id="fullname" placeholder="Ex: Djibril Njoya" required>
+                </div>
+                <div class="input-group">
+                    <label class="required">Numéro de téléphone (9 chiffres)</label>
+                    <input type="tel" id="phone" placeholder="6XXXXXXXX" maxlength="9" pattern="\d{9}" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="input-group">
+                    <label class="required">Adresse e-mail</label>
+                    <input type="email" id="email" placeholder="exemple@domaine.com" required>
+                </div>
+                <div class="input-group">
+                    <label class="required">Sexe</label>
+                    <select id="gender" required>
+                        <option value="">Sélectionnez</option>
+                        <option value="Homme">Homme</option>
+                        <option value="Femme">Femme</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="input-group">
+                    <label class="required">Choix de la formation</label>
+                    <select id="formationSelect" required>
+                        <option value="">-- Choisissez --</option>
+                        <option value="compta">Comptabilité</option>
+                        <option value="fiscalite">Fiscalité</option>
+                        <option value="both">Comptabilité & Fiscalité</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Zone de mise à jour dynamique prix / durée -->
+            <div class="price-duration-preview" id="priceDurationPreview">
+                <div class="preview-item"><span>💰 Tarif : </span><span id="displayPrice"> FCFA / mois</span></div>
+                <div class="preview-item"><span>⏱️ Durée : </span><span id="displayDuration"> </span></div>
+            </div>
+
+            <button type="submit" id="submitBtn"><i class="fas fa-paper-plane"></i> Envoyer ma demande</button>
+            <div id="formFeedback" style="margin-top: 1rem;"></div>
+        </form>
+    </div>
+<span style="margin: 10px;"><i class="fas fa-certificate"></i> Attestation de fin de formation incluse</span>
+        </div>
+        <div class="contact-info">
+            <span><i class="fas fa-phone-alt"></i> 683 35 44 95 / 655 00 83 56</span>
+            <span><i class="fas fa-map-marker-alt"></i> Douala, Cameroun - Nouvelle route Cité SIC</span>
+            <span><i class="fas fa-envelope"></i> easyconsultings78@gmail.com</span>
+        </div>
+    <!-- Footer avec coordonnées -->
+    <footer style="background-color: #0e2130;">
+        
+        <div >
+            <i class="far fa-registered"></i> RCCM : CM/DLA/02/2025/A10/01427 | Easy Consulting - La qualité du conseil qui fait la différence
+        </div>
+        <div >
+            
+    </footer>
+</div>
+
+<script>
+    // Éléments DOM
+    const formationSelect = document.getElementById('formationSelect');
+    const displayPriceSpan = document.getElementById('displayPrice');
+    const displayDurationSpan = document.getElementById('displayDuration');
+
+    // Fonction pour mettre à jour l'affichage prix/durée en fonction du choix
+    function updatePriceAndDuration() {
+        const selected = formationSelect.value;
+        if (selected === 'compta') {
+            displayPriceSpan.innerText = '40 000 FCFA / mois';
+            displayDurationSpan.innerText = '2 mois';
+        } else if (selected === 'fiscalite') {
+            displayPriceSpan.innerText = '40 000 FCFA / mois';
+            displayDurationSpan.innerText = '2 mois';
+        } else if (selected === 'both') {
+            displayPriceSpan.innerText = '40 000 FCFA / mois';
+            displayDurationSpan.innerText = '3 mois';
+        } else {
+            displayPriceSpan.innerText = '— FCFA / mois';
+            displayDurationSpan.innerText = '—';
+        }
+    }
+
+    // Écouter les changements du select
+    formationSelect.addEventListener('change', updatePriceAndDuration);
+    // initialisation
+    updatePriceAndDuration();
+
+    // Validation numéro 9 chiffres (supplémentaire)
+    function validatePhone(phoneValue) {
+        const phoneRegex = /^\d{9}$/;
+        return phoneRegex.test(phoneValue);
+    }
+
+    // Gestion du submit
+    const form = document.getElementById('registrationForm');
+    const feedbackDiv = document.getElementById('formFeedback');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Récupération des champs
+        const fullname = document.getElementById('fullname').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const gender = document.getElementById('gender').value;
+        const formation = formationSelect.value;
+
+        // Validation simple
+        if (!fullname) {
+            showFeedback('Veuillez entrer votre nom complet.', 'error');
+            return;
+        }
+        if (!validatePhone(phone)) {
+            showFeedback('Le numéro de téléphone doit contenir exactement 9 chiffres (ex: 683354495).', 'error');
+            return;
+        }
+        if (!email || !email.includes('@') || !email.includes('.')) {
+            showFeedback('Veuillez entrer un email valide.', 'error');
+            return;
+        }
+        if (!gender) {
+            showFeedback('Veuillez sélectionner votre sexe.', 'error');
+            return;
+        }
+        if (!formation) {
+            showFeedback('Veuillez choisir une formation (Comptabilité, Fiscalité ou les deux).', 'error');
+            return;
+        }
+
+        // Préparer les détails de la formation pour le message de succès
+        let formationLabel = '';
+        let prixLabel = '';
+        let dureeLabel = '';
+        if (formation === 'compta') {
+            formationLabel = 'Comptabilité';
+            prixLabel = '40 000 FCFA / mois';
+            dureeLabel = '2 mois';
+        } else if (formation === 'fiscalite') {
+            formationLabel = 'Fiscalité';
+            prixLabel = '40 000 FCFA / mois';
+            dureeLabel = '2 mois';
+        } else {
+            formationLabel = 'Comptabilité & Fiscalité';
+            prixLabel = '40 000 FCFA / mois';
+            dureeLabel = '3 mois';
+        }
+
+        // Simuler envoi réussi + affichage succès et mention du certificat
+        const successHtml = `
+            <div class="success-message">
+                <i class="fas fa-check-circle"></i> <strong>Inscription envoyée avec succès !</strong><br>
+                Merci ${fullname} (${gender === 'Homme' ? 'M.' : 'Mme'}), nous avons bien reçu votre demande pour la formation <strong>${formationLabel}</strong>.<br>
+                📌 Tarif : ${prixLabel} | Durée : ${dureeLabel}<br>
+                🎓 <strong>Certificat de fin de formation</strong> délivré à la validation du parcours.<br>
+                Un conseiller vous contactera sous 24h au ${phone} ou par email (${email}).
+            </div>
+        `;
+        feedbackDiv.innerHTML = successHtml;
+        // Réinitialiser le formulaire (optionnel mais plus propre)
+        // On peut reset mais pour laisser voir les données saisies on ne reset pas tout, 
+        // mais on peut effacer seulement feedback et laisser comme cela ou réinitialiser si on veut.
+        // Pour meilleure expérience, on ne reset pas mais on permet un nouvel envoi 
+        // On peut simplement laisser le succès; toutefois on pourrait reinitialiser les champs ? on évite 
+        // pour permettre de voir ce qui a été saisi, l'utilisateur pourra recharger s'il veut.
+        // Petite astuce: on peut aussi scroller vers le feedback
+        feedbackDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        // Optionnel : effacer le message d'erreur précédent et garder succès.
+        // On vide les messages d'erreur précédents.
+        // On pourrait aussi désactiver le bouton quelques secondes pour éviter double envoi, mais pas obligatoire.
+        // Bonus: on réinitialise les champs ? selon l'utilisateur, on laisse pour modifier un autre inscrit.
+        // Le cahier demande juste "afficher envoyer avec success" + formulaire bien structuré.
+        // Par souci de clarté, on ne réinitialise pas les champs mais on permet un nouvel envoi après succès.
+        // Mais pour éviter la confusion, on peut remettre le formulaire à vide? Nous préférons laisser le succès.
+        // Selon bonnes pratiques, on pourrait proposer un nouveau formulaire, mais le sujet n'exige pas reset.
+        // On laisse les champs remplis pour que l'utilisateur voie l'envoi. 
+        // On active le scroll.
+        // On peut aussi ajouter une petite animation mais c'est OK.
+    });
+
+    function showFeedback(msg, type) {
+        const color = type === 'error' ? '#d9534f' : '#1e6f5c';
+        const bg = type === 'error' ? '#ffe6e6' : '#e0f2e9';
+        feedbackDiv.innerHTML = `<div style="background:${bg}; color:${color}; padding:0.8rem 1rem; border-radius:50px; font-weight:500; border-left: 5px solid ${color};">${msg}</div>`;
+        // Auto effacer après 4 secondes pour les erreurs ? pas nécessaire mais mieux.
+        if (type === 'error') {
+            setTimeout(() => {
+                if (feedbackDiv.innerHTML.includes(msg)) {
+                    // Pour ne pas effacer un message de succès ultérieur
+                    if (!feedbackDiv.innerHTML.includes('succès')) {
+                        feedbackDiv.innerHTML = '';
+                    }
+                }
+            }, 4000);
+        }
+    }
+
+    // Validation en temps réel sur numéro (9 chiffres)
+    const phoneInput = document.getElementById('phone');
+    phoneInput.addEventListener('input', function(e) {
+        let val = e.target.value.replace(/\D/g, ''); // seulement chiffres
+        if (val.length > 9) val = val.slice(0,9);
+        e.target.value = val;
+    });
+</script>
+</body>
+</html>

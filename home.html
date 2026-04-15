@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Easy Consulting</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial, sans-serif;
+}
+
+/* HEADER */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 25px;
+  z-index:1000;
+}
+
+/* LOGO */
+.logo img{
+  width:40px;
+  height:40px;
+  border-radius:5px;
+}
+
+/* NAV */
+nav{
+  display:flex;
+  align-items:left;
+}
+
+nav a{
+  color:white;
+  margin:0 12px;
+  text-decoration:none;
+  font-size:14px;
+}
+
+nav a:hover{
+  color:#00c3ff;
+}
+
+nav i{
+  margin-right:5px;
+}
+
+/* DROPDOWN */
+.dropdown{
+  position:relative;
+}
+
+.dropdown > a{
+  display:flex;
+  text-align: left;
+  justify-content:space-between;
+}
+
+.icon{
+  margin-left:5px;
+}
+
+.submenu{
+  display:none;
+  flex-direction:column;
+  padding-left:20px;
+}
+
+.submenu a{
+  font-size:13px;
+  margin:5px 0;
+}
+
+.dropdown.active .submenu{
+  display:flex;
+}
+
+/* LANG */
+.lang{
+  margin-left:12px;
+  padding:4px 10px;
+  font-size:12px;
+  color:white;
+  border:1px solid rgba(255,255,255,0.5);
+  border-radius:4px;
+  cursor:pointer;
+  background:transparent;
+}
+
+/* HAMBURGER */
+.menu-toggle{
+  display:none;
+  font-size:22px;
+  color:white;
+  cursor:pointer;
+}
+
+/* SLIDER */
+.slider{
+  height:80vh;
+  position:relative;
+  overflow:hidden;
+}
+
+.slide{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background-size:cover;
+  background-position:center;
+  opacity:0;
+  transition:1s;
+}
+
+.slide.active{
+  opacity:1;
+}
+
+/* OVERLAY */
+.overlay{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+}
+
+/* TEXT */
+.content{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  color:white;
+  text-align:center;
+}
+
+/* SOCIALS */
+.socials{
+  text-align:center;
+  padding:20px;
+}
+
+.socials i{
+  margin:0 10px;
+  font-size:18px;
+  cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+  background:#111;
+  color:white;
+  text-align:center;
+  padding:19px; font-size: 12px;
+
+}
+
+/* SERVICES SECTION */
+.services{
+  padding:60px 20px;
+  background:#f5f5f5;
+  text-align:center;
+}
+
+.services h2{
+  margin-bottom:15px;
+}
+
+.services p{
+  margin-bottom:50px;
+  font-size:16px;
+  color:#555;
+}
+
+.service-container{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:30px;
+}
+
+.service-box{
+  background:white;
+  padding:30px;
+  border-radius:10px;
+  flex:1 1 250px;
+  max-width:290px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.service-box i{
+  font-size:40px;
+  color:#00c3ff;
+  margin-bottom:15px;
+}
+
+.service-box h3{
+  margin-bottom:10px;
+}
+
+.service-box ul{
+  list-style:none;
+  padding-left:0;
+  text-align:left;
+  color:#555;
+}
+
+.service-box p{
+  font-size:14px;
+  color:#555;
+  text-align:left;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+  .menu-toggle{
+    display:block;
+  }
+  .slider{
+    height:50vh; /* slider réduit sur mobile */
+  }
+
+  nav{
+    position:absolute;
+    top:70px;
+    right:2px;
+    background:rgba(0,0,0,0.9);
+    flex-direction:column;
+    width:98%;
+    display:none;
+    padding:20px 0;
+    padding-left: 10px;
+    border-radius: 5px;
+  }
+
+  nav.active{
+    display:flex;
+  }
+
+  nav a{
+    margin:10px 10px;
+  }
+
+  .service-container{
+    flex-direction:column;
+    align-items:center;
+  }
+}
+/* SOLUTIONS */
+.solutions {
+  padding: 60px 20px;
+  background: #f9f9f9;
+  text-align: center;
+  text-align: left;
+}
+
+.solutions h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.solutions p {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 4px;
+}
+
+.solutions-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.solution-box {
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  flex: 1 1 200px;
+  max-width: 220px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.solution-box span {
+  font-size: 16px;
+  color: #333;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .solutions-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+/* ILLUSTRATION */
+.illustration {
+  text-align: center;
+  /* padding: 40px 10px; */
+  background: #fff;
+}
+
+.illustration h2 {
+  font-size: 25px;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.illustration img {
+  max-width: 84%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.illustration img:hover {
+  transform: scale(1.02);
+}
+
+/* CONTACT */
+.contact {
+  background: #f0f0f0;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: 28px;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.contact p {
+  font-size: 16px;
+  color: #555;
+  margin: 12px 0;
+}
+
+.contact i {
+  color: #00c3ff;
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+/* ICONS INLINE CONTACT */
+.contact p a {
+  color: #555;
+  text-decoration: none;
+}
+
+.contact p a:hover {
+  color: #00c3ff;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .illustration h2,
+  .contact h2 {
+    font-size: 24px;
+  }
+
+.illustration img {
+  width: 100%;
+  max-width: 500px;
+}
+  .contact p {
+    font-size: 12px;
+  }
+}
+.contact{
+    text-align: left;
+}
+.video-container {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.video-container video {
+  width: 80%;
+  max-width: 600px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+  <img src="image/1.jpeg">
+</div>
+
+<div class="menu-toggle" onclick="toggleMenu()">
+  <i class="fa fa-bars"></i>
+</div>
+
+<nav id="nav">
+
+<a href="home.html">Accueil</a>
+<a href="partenariat.php">Partenariat</a>
+
+<!-- SERVICES -->
+<div class="dropdown">
+  <a href="serv.html">
+    Nos services <span class="icon"></span>
+  </a>
+ 
+</div>
+<!-- FORMATION -->
+<div class="dropdown">
+  <a href="#" onclick="toggleDropdown(this)">
+    Formation <span class="icon">+</span>
+  </a>
+  <div class="submenu">
+    <a href="bts.html">Cours de répétition (BTS - CGE)</a>
+    <a href="compt.html">Comptabilité et fiscalité</a>
+  </div>
+</div>
+
+
+
+<!-- CARRIÈRE -->
+<div class="dropdown">
+  <a href="#" onclick="toggleDropdown(this)">
+    Carrière <span class="icon">+</span>
+  </a>
+  <div class="submenu">
+    <a href="stage.php">Stage professionnel</a>
+    <a href="stage-academique.php">Stage académique</a>
+  </div>
+</div>
+
+<a href="contact.php">Contact</a>
+<a href="confidentialite.php">Confidentialité</a>
+
+<div class="lang" onclick="toggleLang()">EN</div>
+
+</nav>
+</header>
+
+<!-- SLIDER -->
+<section class="slider">
+
+<div class="slide active" style="background-image:url('https://picsum.photos/id/1011/1600/900');">
+<div class="overlay"></div>
+<div class="content">
+<h1 id="text">Bienvenue chez Easy Consulting</h1>
+<p id="sub">Nous fournissons des services extraordinaires</p>
+</div>
+</div>
+
+<div class="slide" style="background-image:url('https://picsum.photos/id/1015/1600/900');">
+<div class="overlay"></div>
+<div class="content">
+<h1>Découvrez nos services</h1>
+<p>Nous fournissons des services extraordinaires</p>
+</div>
+</div>
+
+</section>
+
+<!-- SERVICES EXTRAORDINAIRES -->
+<section class="services">
+
+  <h2>Nous fournissons des services extraordinaires</h2>
+  <p> en comptabilité, fiscalité, formation et accompagnement professionnel pour entreprises et particuliers.</p>
+
+  <div class="service-container">
+
+    <!-- Service 1: Services aux entreprises -->
+    <div class="service-box">
+      <i class="fa fa-briefcase"></i>
+      <h3>Services aux entreprises</h3>
+      <ul>
+        <li>Création d’entreprise</li>
+        <li>Assistance comptable et fiscale</li>
+        <li>Montage de dossiers d’affaires</li>
+      </ul>
+    </div>
+
+    <!-- Service 2: Assistance personnelle -->
+    <div class="service-box">
+      <i class="fa fa-user"></i>
+      <h3>Assistance personnelle</h3>
+      <p>Support fiscal et statistique pour particuliers, conseils en déclaration et optimisation fiscale, accompagnement personnalisé.</p>
+    </div>
+
+    <!-- Service 3: Nos valeurs -->
+    <div class="service-box">
+      <i class="fa fa-heart"></i>
+      <h3>Nos valeurs</h3>
+      <p>Professionnalisme, transparence et rigueur pour garantir la réussite de nos clients et la conformité de vos démarches.</p>
+    </div>
+
+  </div>
+</section>
+<!-- NOS SOLUTIONS -->
+<section class="solutions">
+  <h2 style="text-align: center;">Nos solutions adaptées à vos besoins</h2>
+  <p>Nous vous aidons à vous rapprocher de vos rêves grâce à des services personnalisés et efficaces.</p>
+
+ <ul style="list-style:none; padding-left:0;">
+  <li><i class="fa fa-check" style="color:#00c3ff; margin-right:8px;"></i>Expertise personnalisée</li>
+  <li><i class="fa fa-check" style="color:#00c3ff; margin-right:8px;"></i>Performance & suivi</li>
+  <li><i class="fa fa-check" style="color:#00c3ff; margin-right:8px;"></i>Accompagnement professionnel</li>
+  <li><i class="fa fa-check" style="color:#00c3ff; margin-right:8px;"></i>Confiance et qualité</li>
+</ul>
+  </section>
+  
+
+
+<!-- IMAGE ILLUSTRATIVE -->
+<section class="illustration">
+  <h3>Découvrez notre environnement</h3>
+  <img src="image/2.jpeg" alt="Bureau Easy Consulting">
+
+
+  <img src="image/6.jpeg" alt="Bureau Easy Consulting">
+
+  
+</section>
+
+<!-- CONTACT ET LOCALISATION -->
+<section class="contact">
+  <h2>Contactez-nous</h2>
+  <p>Pour plus d'informations, contactez-nous par téléphone, e-mail ou venez nous voir à notre bureau à Douala, Cameroun.</p>
+  <p><i class="fa fa-phone" style="color:#1877F2;"></i> <a href="tel:+237655008356">+237 655008356</a></p>
+  <p><i class="fa fa-envelope" style="color:#dc429c;"></i> <a href="easyconsulting78@gmail.com">easyconsulting78@gmail.com</a></p>
+  <p><i class="fa fa-map-marker-alt" style="color:#0c0c0c;"></i> Nouvelle route cite SIC, Douala, Cameroun</p>
+  <div class="socials">
+
+<i class="fab fa-twitter" style="color:#1DA1F2;"></i>
+<i class="fab fa-linkedin" style="color:#0A66C2;"></i>
+<a href="https://wa.me/237665500835" target="_blank">
+    <i class="fab fa-whatsapp" style="color:#25D366;""></i>
+  </a>
+<a href="https://facebook.com" target="_blank">
+    <i class="fab fa-facebook" style="color:#1877F2;"></i>
+  </a>
+</div>
+
+</section>
+<footer>
+        <i class="far fa-copyright"></i> 2026 EASY CONSULTING – Cabinet d'expertise comptable et fiscale – Conformité article L104 CGI | La qualité du service qui fait la différence
+    </footer>
+<script>
+
+/* MENU */
+function toggleMenu(){
+  document.getElementById("nav").classList.toggle("active");
+}
+
+/* DROPDOWN */
+function toggleDropdown(el){
+  const parent = el.parentElement;
+  const icon = el.querySelector(".icon");
+
+  parent.classList.toggle("active");
+
+  icon.textContent = parent.classList.contains("active") ? "-" : "+";
+}
+
+/* SLIDER */
+let slides = document.querySelectorAll('.slide');
+let index = 0;
+function showSlide(){
+  slides.forEach(s => s.classList.remove('active'));
+  index++;
+  if(index >= slides.length) index = 0;
+  slides[index].classList.add('active');
+}
+setInterval(showSlide, 4000);
+
+/* LANG */
+let isEnglish = false;
+function toggleLang(){
+  const links = document.querySelectorAll("nav a");
+  const btn = document.querySelector(".lang");
+
+  if(!isEnglish){
+    links[0].innerHTML='<i class="fa fa-home"></i>Home';
+    links[1].innerHTML='<i class="fa fa-handshake"></i>Partnership';
+    btn.textContent="FR";
+    isEnglish = true;
+  }else{
+    location.reload();
+  }
+}
+
+</script>
+
+</body>
+</html>

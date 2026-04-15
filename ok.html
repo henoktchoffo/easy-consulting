@@ -1,0 +1,319 @@
+[14/04/2026 15:38] Mr .H: <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Consulting - Contact & Commandes</title>
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background: #f5f9ff;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            overflow: hidden;
+            padding: 2rem;
+        }
+        nav {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #eef3fc;
+            padding-bottom: 1rem;
+        }
+        .nav-link {
+            text-decoration: none;
+            font-weight: 600;
+            color: #4a5c6c;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .nav-link i {
+            margin-right: 8px;
+        }
+        .nav-link.active {
+            background: #0b2b3b;
+            color: white;
+        }
+        h2 {
+            color: #0b2b3b;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        label {
+            font-weight: 500;
+            color: #1e3a4d;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1.5px solid #d9e2ec;
+            border-radius: 20px;
+            font-size: 1rem;
+            transition: border 0.2s;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #0b2b3b;
+        }
+        button[type="submit"] {
+            background: #0b2b3b;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+        button[type="submit"]:hover {
+            background: #1e4a63;
+        }
+        button[type="submit"]:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        .info-box {
+            background: #eef3fc;
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        .alert-box {
+            margin-top: 1rem;
+            background: white;
+            border-radius: 40px;
+            padding: 0.8rem 1rem;
+            border-left: 5px solid #ffc107;
+        }
+        .back-btn-container {
+            margin-top: 1.8rem;
+            text-align: center;
+        }
+        #backToContactBtn {
+            background: #0b2b3b;
+            border: none;
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .order-card {
+            background: #f9fcff;
+            border-radius: 24px;
+            padding: 2rem;
+            text-align: center;
+        }
+        .status-message {
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+        .success { color: #2e7d32; }
+        .error { color: #c62828; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Navigation -->
+    <nav>
+[14/04/2026 15:38] Mr .H: <a class="nav-link" id="navContact"><i class="fas fa-envelope"></i> Contact</a>
+        <a class="nav-link" id="navOrders"><i class="fas fa-shopping-cart"></i> Commandes</a>
+    </nav>
+
+    <!-- Contenu principal dynamique -->
+    <div id="mainContent"></div>
+</div>
+
+<script>
+    (function() {
+        // ---------- VOS IDENTIFIANTS EMAILJS (DÉJÀ CONFIGURÉS) ----------
+        const EMAILJS_PUBLIC_KEY = 'QnZ87k1jTUCoWDM';   // Public Key (User ID)
+        const EMAILJS_SERVICE_ID = 'service_t95sdqa';    // Service ID
+        const EMAILJS_TEMPLATE_ID = 'template_qtvnfkp';  // Template ID
+        // -------------------------------------------------------------
+
+        // Initialisation EmailJS avec la Public Key
+        emailjs.init(EMAILJS_PUBLIC_KEY);
+
+        // Références DOM
+        const mainContent = document.getElementById('mainContent');
+        const navContact = document.getElementById('navContact');
+        const navOrders = document.getElementById('navOrders');
+
+        // ----- FONCTIONS DE RENDU -----
+        function renderContactView() {
+            mainContent.innerHTML = `
+                <h2><i class="fas fa-headset"></i> Contactez-nous</h2>
+                <p style="margin-bottom: 1.5rem; color: #4a5c6c;">Remplissez le formulaire ci-dessous, nous vous répondrons sous 24h.</p>
+                
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> Nom complet *</label>
+                        <input type="text" id="name" name="from_name" placeholder="Ex: Jean Dupont" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email *</label>
+                        <input type="email" id="email" name="from_email" placeholder="vous@exemple.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-phone-alt"></i> Téléphone</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+237 6XXXXXXXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="message"><i class="fas fa-comment-dots"></i> Votre demande *</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Décrivez votre besoin (devis, service, question...)" required></textarea>
+                    </div>
+                    <button type="submit" id="submitContactBtn"><i class="fas fa-paper-plane"></i> Envoyer le message</button>
+                    <div id="formStatus" class="status-message"></div>
+                </form>
+
+                <!-- Bloc d'information -->
+                <div class="info-box">
+                    <h3><i class="fas fa-shopping-cart"></i> Comment passer une commande ou obtenir un devis ?</h3>
+                    <p>📌 Rendez-vous sur l'onglet <strong>“Contact”</strong> et remplissez le formulaire avec vos coordonnées et votre demande (type de service, besoin spécifique). Nos experts vous répondent sous 24h pour établir un ordre de mission ou un devis personnalisé.</p>
+                    <p>📞 Appel direct : <strong>683 35 44 95 / 655 00 83 56</strong> | 📧 easyconsulting78@gmail.com</p>
+                    <div class="alert-box">
+                        <i class="fas fa-gavel"></i> <strong>Alerte fiscale 2026 :</strong> selon l'article L104 du CGI, toute entreprise doit présenter l'ACF sous peine d'amende 25 000 FCFA. Easy Consulting vous sécurise !
+                    </div>
+                </div>
+                <div class="back-btn-container">
+                    <button id="backToContactBtn"><i class="fas fa-arrow-left"></i> Retour à la page contact</button>
+                </div>
+            `;
+
+            // Gestionnaire de soumission du formulaire
+            const form = document.getElementById('contactForm');
+            const statusDiv = document.getElementById('formStatus');
+
+            form.
+[14/04/2026 15:38] Mr .H: addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Désactiver le bouton pendant l'envoi
+                const submitBtn = document.getElementById('submitContactBtn');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
+                statusDiv.innerHTML = '';
+
+                // Récupération des données
+                const templateParams = {
+                    from_name: document.getElementById('name').value.trim(),
+                    from_email: document.getElementById('email').value.trim(),
+                    phone: document.getElementById('phone').value.trim(),
+                    message: document.getElementById('message').value.trim()
+                };
+
+                // Envoi via EmailJS
+                emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+                    .then(function(response) {
+                        console.log('SUCCESS!', response.status, response.text);
+                        statusDiv.innerHTML = '<span class="success"><i class="fas fa-check-circle"></i> Votre message a été envoyé avec succès !</span>';
+                        form.reset();
+                    }, function(error) {
+                        console.error('FAILED...', error);
+                        statusDiv.innerHTML = '<span class="error"><i class="fas fa-exclamation-triangle"></i> Erreur lors de l\'envoi. Veuillez réessayer ou nous appeler directement.</span>';
+                    })
+                    .finally(() => {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Envoyer le message';
+                    });
+            });
+
+            // Bouton "Retour à la page contact" (redondant car déjà sur contact, mais on garde le comportement)
+            const backBtn = document.getElementById('backToContactBtn');
+            if (backBtn) {
+                backBtn.addEventListener('click', () => {
+                    renderContactView();
+                    setActiveLink('contact');
+                });
+            }
+        }
+
+        function renderOrdersView() {
+            mainContent.innerHTML = `
+                <h2><i class="fas fa-clipboard-list"></i> Suivi de commandes</h2>
+                <div class="order-card">
+                    <i class="fas fa-box-open" style="font-size: 3rem; color: #0b2b3b; margin-bottom: 1rem;"></i>
+                    <h3>Vos commandes en cours</h3>
+                    <p style="margin: 1rem 0; color: #4a5c6c;">Connectez-vous à votre espace client pour suivre vos commandes.</p>
+                    <p style="margin-top: 2rem;">📧 Contactez-nous pour toute assistance : <strong>easyconsulting78@gmail.com</strong></p>
+                </div>
+                <div class="back-btn-container">
+                    <button id="backToOrdersBtn" style="background:#0b2b3b; border: none; color: white; padding: 0.8rem 2rem; border-radius: 50px; font-weight: bold; cursor: pointer;">
+                        <i class="fas fa-sync-alt"></i> Actualiser
+                    </button>
+                </div>
+            `;
+            document.getElementById('backToOrdersBtn').addEventListener('click', () => {
+                renderOrdersView();
+                setActiveLink('orders');
+            });
+        }
+
+        function setActiveLink(active) {
+            if (active === 'contact') {
+                navContact.classList.add('active');
+                navOrders.classList.remove('active');
+            } else {
+                navOrders.classList.add('active');
+                navContact.classList.remove('active');
+            }
+        }
+
+        // Navigation
+        function goToContact() {
+            renderContactView();
+            setActiveLink('contact');
+        }
+
+        function goToOrders() {
+            renderOrdersView();
+            setActiveLink('orders');
+        }
+
+        navContact.addEventListener('click', (e) => {
+[14/04/2026 15:38] Mr .H: e.preventDefault();
+            goToContact();
+        });
+
+        navOrders.addEventListener('click', (e) => {
+            e.preventDefault();
+            goToOrders();
+        });
+
+        // Initialisation : afficher la vue contact par défaut
+        renderContactView();
+        setActiveLink('contact');
+    })();
+</script>
+</body>
+</html>
+<script src="index.js"></script>

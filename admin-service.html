@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f6f9;
+      transition: 0.3s;
+    }
+
+    body.dark {
+      background: #0f172a;
+      color: #fff;
+    }
+
+    /* 🌍 ANIMATION */
+    .fade {
+      animation: fadeEffect 0.3s ease-in-out;
+    }
+
+    @keyframes fadeEffect {
+      from { opacity: 0.3; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      display: flex;
+      height: 100vh;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 250px;
+      background: linear-gradient(180deg, #1e293b, #0f172a);
+      color: #fff;
+      padding: 20px;
+    }
+
+    .profile {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .profile img {
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      border: 3px solid #3b82f6;
+    }
+
+    .profile h3 {
+      margin-top: 10px;
+      font-size: 15px;
+      color: #e2e8f0;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      margin: 6px 0;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #cbd5f5;
+      transition: 0.25s;
+      font-size: 14px;
+    }
+
+    .menu-item i {
+      width: 20px;
+    }
+
+    .menu-item:hover {
+      background: #334155;
+      color: #fff;
+      transform: translateX(5px);
+    }
+
+    .menu-item.active {
+      background: #3b82f6;
+      color: #fff;
+    }
+
+    /* MAIN */
+    .main {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .topbar input {
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .lang-btn { background: #3b82f6; color: #fff; }
+    .dark-btn { background: #111; color: #fff; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    body.dark .card {
+      background: #1e293b;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: left;
+    }
+
+    footer {
+      margin-top: auto;
+      text-align: center;
+      padding: 15px;
+      background: #e2e8f0;
+      border-radius: 10px;
+    }
+
+    body.dark footer {
+      background: #1e293b;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar fade">
+
+    <div class="profile">
+      <img src="image/1.jpeg">
+      <h3>Henok</h3>
+    </div>
+
+    <a href="admin-accueil.html" class="menu-item"><i class="fa fa-home"></i> <span data-key="home">Accueil</span></a>
+    <a href="admin-user.html" class="menu-item"><i class="fa fa-user"></i> <span data-key="users">Utilisateur</span></a>
+    <a href="admin-message.html" class="menu-item"><i class="fa fa-envelope"></i> <span data-key="messages">Message</span></a>
+    <a href="admin-admin.html" class="menu-item"><i class="fa fa-user-shield"></i> <span data-key="admin">Admin</span></a>
+    <a href="admin-service.html" class="menu-item"><i class="fa fa-cogs"></i> <span data-key="services">Service</span></a>
+    <a href="admin-partenariat.php" class="menu-item"><i class="fa fa-handshake"></i> <span data-key="partner">Partenariat</span></a>
+    <a href="admin-formation.html" class="menu-item"><i class="fa fa-graduation-cap"></i> <span data-key="training">Formation</span></a>
+    <a href="admin-carriere.html" class="menu-item"><i class="fa fa-briefcase"></i> <span data-key="career">Carrière</span></a>
+    <a href="admin-certificate.html" class="menu-item"><i class="fa fa-certificate"></i> <span data-key="cert">Certificat</span></a>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main fade">
+
+    <header class="topbar">
+      <h1 id="title" data-key="title">Administration</h1>
+
+      <div class="actions">
+        <button class="btn" onclick="logout()" style="background:red;color:#fff;" data-key="logout">Sortie</button>
+        <input type="text" id="search" placeholder="Rechercher...">
+        <button class="btn lang-btn" onclick="toggleLang()">🌍 FR/EN</button>
+        <button class="btn dark-btn" onclick="toggleDark()">🌙</button>
+      </div>
+    </header>
+
+    
+
+    <footer id="footer" data-key="footer">
+      © 2026 Dashboard
+    </footer>
+
+  </main>
+
+</div>
+
+<script>
+/* 🌍 MULTI-LANGUAGE SYSTEM */
+const translations = {
+  fr: {
+    home: "Accueil",
+    users: "Utilisateur",
+    messages: "Message",
+    admin: "Admin",
+    services: "Service",
+    partner: "Partenariat",
+    training: "Formation",
+    career: "Carrière",
+    cert: "Certificat",
+    title: "Administration",
+    logout: "Sortie",
+    search: "Rechercher...",
+    usersCard: "Utilisateurs",
+    contact: "Contact",
+    account: "Comptabilité",
+    name: "Nom",
+    status: "Statut",
+    footer: "© 2026 Dashboard - Tous droits réservés"
+  },
+
+  en: {
+    home: "Home",
+    users: "Users",
+    messages: "Messages",
+    admin: "Admin",
+    services: "Services",
+    partner: "Partnership",
+    training: "Training",
+    career: "Career",
+    cert: "Certificate",
+    title: "Dashboard",
+    logout: "Logout",
+    search: "Search...",
+    usersCard: "Users",
+    contact: "Contact",
+    account: "Accounting",
+    name: "Name",
+    status: "Status",
+    footer: "© 2026 Dashboard - All rights reserved"
+  }
+};
+
+let lang = localStorage.getItem("lang") || "fr";
+
+/* APPLY LANGUAGE */
+function applyLang() {
+  document.querySelectorAll("[data-key]").forEach(el => {
+    const key = el.getAttribute("data-key");
+    if (translations[lang][key]) {
+      el.innerText = translations[lang][key];
+    }
+  });
+
+  document.getElementById("search").placeholder = translations[lang].search;
+}
+
+/* 🌍 TOGGLE LANGUAGE + ANIMATION */
+function toggleLang() {
+  lang = (lang === "fr") ? "en" : "fr";
+  localStorage.setItem("lang", lang);
+
+  document.querySelectorAll(".fade").forEach(el => {
+    el.classList.remove("fade");
+    void el.offsetWidth;
+    el.classList.add("fade");
+  });
+
+  applyLang();
+}
+
+/* DARK MODE */
+function toggleDark() {
+  document.body.classList.toggle("dark");
+}
+
+/* LOGOUT */
+function logout() {
+  alert(lang === "fr" ? "Déconnexion..." : "Logging out...");
+}
+
+/* INIT */
+applyLang();
+
+/* ACTIVE MENU */
+document.querySelectorAll(".menu-item").forEach(link => {
+  if (link.href === window.location.href) {
+    link.classList.add("active");
+  }
+});
+</script>
+
+</body>
+</html>
